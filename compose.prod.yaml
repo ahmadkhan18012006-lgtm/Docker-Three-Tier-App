@@ -1,0 +1,30 @@
+# Production overrides for Ubuntu VPS / cloud VM deployment
+# Usage: docker compose -f compose.yaml -f compose.prod.yaml up -d --build
+
+services:
+  db:
+    restart: always
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  backend:
+    restart: always
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  frontend:
+    restart: always
+    # Bind to localhost only so a host Nginx/Caddy reverse proxy handles HTTPS/TLS
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-8080}:8080"
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
