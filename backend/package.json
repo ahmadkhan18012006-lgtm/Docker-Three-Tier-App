@@ -1,0 +1,17 @@
+{
+  "name": "task-manager-backend",
+  "version": "1.0.0",
+  "description": "Express REST API for the Dockerized Three-Tier Task Management app",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "helmet": "^8.1.0",
+    "pg": "^8.13.3"
+  }
+}
